@@ -40,6 +40,7 @@ PRODUCT_MAKEFILES += \
 
 # Lunch targets
 COMMON_LUNCH_CHOICES += \
+    aospa_asteroids-user \
     aospa_asteroids-userdebug \
     aospa_alioth-userdebug \
     aospa_apollo-userdebug \
