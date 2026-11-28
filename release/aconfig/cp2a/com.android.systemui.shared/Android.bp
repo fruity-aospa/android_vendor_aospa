@@ -1,0 +1,12 @@
+//
+// SPDX-FileCopyrightText: 2026 Paranoid Android
+// SPDX-License-Identifier: Apache-2.0
+//
+
+aconfig_values {
+    name: "aconfig-values-aospa-cp2a-com.android.systemui.shared-all",
+    package: "com.android.systemui.shared",
+    srcs: [
+        "*_flag_values.textproto",
+    ],
+}
