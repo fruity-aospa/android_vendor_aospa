@@ -278,6 +278,10 @@ ifneq ($(TARGET_KERNEL_ADDITIONAL_FLAGS),)
     KERNEL_MAKE_FLAGS += $(TARGET_KERNEL_ADDITIONAL_FLAGS)
 endif
 
+KERNEL_MAKE_FLAGS += \
+    KBUILD_BUILD_USER=android-build \
+    KBUILD_BUILD_HOST=build-host
+
 # Internal implementation of make-kernel-target
 # $(1): output path (The value passed to O=)
 # $(2): target to build (eg. defconfig, modules, dtbo.img)
