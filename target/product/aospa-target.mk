@@ -145,7 +145,8 @@ ifneq ($(filter STABLE BETA,$(AOSPA_BUILDTYPE)),)
 PRODUCT_PACKAGES += ParanoidHub
 endif
 
-# Paranoid Sense
+# Paranoid Sense (declaring face unlock without the app leaves system_server waiting for it)
+ifneq ($(wildcard packages/apps/ParanoidSense),)
 PRODUCT_PACKAGES += \
     ParanoidSense
 
@@ -155,6 +156,7 @@ PRODUCT_COPY_FILES += \
 # Enable Sense service for 64-bit only
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     ro.face.sense_service=$(TARGET_SUPPORTS_64_BIT_APPS)
+endif
 
 # Permissions
 PRODUCT_COPY_FILES += \
