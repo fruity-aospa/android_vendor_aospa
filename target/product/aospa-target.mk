@@ -61,12 +61,15 @@ PRODUCT_SYSTEM_EXT_PROPERTIES += \
     dalvik.vm.dex2oat64.enabled=true
 
 # Dexpreopt
-# Don't dexpreopt prebuilts. (For GMS).
-DONT_DEXPREOPT_PREBUILTS := true
+# Ship every app fully compiled, so nothing is slow until the first overnight charge.
+PRODUCT_DEX_PREOPT_DEFAULT_COMPILER_FILTER := speed
+# Prebuilts whose libraries do not match fall back to verify instead of failing the build.
+RELAX_USES_LIBRARY_CHECK := true
 
 PRODUCT_DEXPREOPT_SPEED_APPS += \
     Launcher3QuickStep \
-    ParanoidSystemUI
+    ParanoidSystemUI \
+    Settings
 
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.systemuicompilerfilter=speed

@@ -136,6 +136,9 @@ fi
 # Initializationizing!
 echo -e "${CLR_BLD_BLU}Setting up the environment${CLR_RST}"
 echo -e ""
+# The debug compiler aborts on some prebuilt apps.
+export USE_DEX2OAT_DEBUG=false
+
 . build/envsetup.sh
 echo -e ""
 
