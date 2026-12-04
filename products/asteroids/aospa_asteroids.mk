@@ -39,7 +39,12 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     SystemName=Asteroids
 
 PRODUCT_SYSTEM_PROPERTIES += \
+    ro.build.display.id=$(BUILD_ID) \
     ro.build.fingerprint=Nothing/Asteroids/Asteroids:14/UKQ1.260129.001/2610232146:user/release-keys
+
+# The product partition has its own copy, which overrides the system one.
+PRODUCT_PRODUCT_PROPERTIES += \
+    ro.build.display.id=$(BUILD_ID)
 
 PRODUCT_GMS_CLIENTID_BASE := android-nothing
 
