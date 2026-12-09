@@ -56,17 +56,18 @@ endif
 PRODUCT_PACKAGES += \
     curl
 
+# Inherit art options
+$(call inherit-product, vendor/aospa/target/product/art.mk)
+
 # Dex2oat
 PRODUCT_SYSTEM_EXT_PROPERTIES += \
     dalvik.vm.dex2oat64.enabled=true
 
 # Dexpreopt
-# Don't dexpreopt prebuilts. (For GMS).
+# Don't dexpreopt prebuilts (for GMS).
 DONT_DEXPREOPT_PREBUILTS := true
-
-PRODUCT_DEXPREOPT_SPEED_APPS += \
-    Launcher3QuickStep \
-    ParanoidSystemUI
+# Prebuilts whose libraries do not match fall back to verify instead of failing the build.
+RELAX_USES_LIBRARY_CHECK := true
 
 PRODUCT_PROPERTY_OVERRIDES += \
     dalvik.vm.systemuicompilerfilter=speed
