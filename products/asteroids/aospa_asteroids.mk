@@ -26,20 +26,9 @@ PRODUCT_SYSTEM_NAME := Asteroids
 # Bootanimation resolution
 TARGET_BOOT_ANIMATION_RES := 1080
 
-# Build identity of the stock release this device tree is based on (C5.0-261209-1815).
-# ro.build.fingerprint stays unset: init derives it, including the region and Pro name.
-STOCK_BUILD_ID := CQ2A.260522.002-CP2A.260605.016
-STOCK_BUILD_NUMBER := 2612091815
-
-BUILD_FINGERPRINT := $(PRODUCT_BRAND)/Asteroids/Asteroids:17/$(STOCK_BUILD_ID)/$(STOCK_BUILD_NUMBER):$(TARGET_BUILD_VARIANT)/release-keys
-BUILD_SYSTEM_FINGERPRINT := $(BUILD_FINGERPRINT)
-
+# Let the build and signing tools generate the version and fingerprints.
 PRODUCT_BUILD_PROP_OVERRIDES += \
     AospaDevice=asteroids \
-    BuildDesc="qssi_64-$(TARGET_BUILD_VARIANT) 17 $(STOCK_BUILD_ID) $(STOCK_BUILD_NUMBER) release-keys" \
-    BuildFlavor=qssi_64-$(TARGET_BUILD_VARIANT) \
-    BuildId=$(STOCK_BUILD_ID) \
-    BuildNumber=$(STOCK_BUILD_NUMBER) \
     DeviceName=Asteroids \
     DeviceProduct=Asteroids \
     SystemDevice=Asteroids \

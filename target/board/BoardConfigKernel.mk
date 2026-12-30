@@ -104,7 +104,7 @@ ifeq ($(TARGET_KERNEL_RUST_VERSION),)
     TARGET_KERNEL_RUST_VERSION := $(shell grep 'RustDefaultVersion =' $(BUILD_TOP)/build/soong/rust/config/global.go 2>/dev/null | awk '{print $$3}' | tr -d '"')
 endif
 
-ifneq ($(USE_CCACHE),)
+ifneq ($(filter-out false,$(USE_CCACHE)),)
     ifneq ($(CCACHE_EXEC),)
         # Android 10+ deprecates use of a build ccache. Only system installed ones are now allowed
         CCACHE_BIN := $(CCACHE_EXEC)
@@ -229,7 +229,7 @@ endif
 # Set the out dir for the kernel's O= arg
 OUT_DIR_PREFIX := $(shell echo $(OUT_DIR) | sed -e 's|/target/.*$$||g')
 KERNEL_BUILD_OUT_PREFIX :=
-ifeq ($(OUT_DIR_PREFIX),out)
+ifeq ($(filter /%,$(OUT_DIR_PREFIX)),)
     KERNEL_BUILD_OUT_PREFIX := $(BUILD_TOP)/
 endif
 
